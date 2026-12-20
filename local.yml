@@ -21,7 +21,7 @@
         method: user
       become: false
     - name: Install Flatpak packages
-      community.general.flatpak
+      community.general.flatpak:
         name: "{{ flatpaks }}"
         state: present
         method: user

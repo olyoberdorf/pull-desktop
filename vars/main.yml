@@ -14,3 +14,4 @@ flatpaks:
   - com.obsproject.Studio
   - org.localsend.localsend_app
   - md.obsidian.Obsidian
+  - org.signal.Signal

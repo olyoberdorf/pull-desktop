@@ -26,10 +26,4 @@
         state: present
         method: user
       become: false
-    # TODO add logic to verify Signal AppImage with gpg
-    - name: Install AppImages
-      community.general.appimage:
-        name: signal
-        url: https://updates.signal.org/desktop/signal-desktop.AppImage
-        state: present
 

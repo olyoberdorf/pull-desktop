@@ -6,6 +6,7 @@ packages:
   - vim
   - git
   - ansible
+  - mariadb-server
 
 flatpaks:
   - org.keepassxc.KeePassXC

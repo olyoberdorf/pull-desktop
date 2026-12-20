@@ -10,3 +10,4 @@ packages:
 flatpaks:
   - org.keepassxc.KeePassXC
   - com.obsproject.Studio
+  - org.localsend.localsend_app

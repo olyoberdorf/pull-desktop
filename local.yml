@@ -9,6 +9,19 @@
     - vars/main.yml
 
   tasks:
+    - name: Add Microsoft GPG Key for VSCode
+      ansible.builtin.rpm_key:
+        state: present
+        key: https://packages.microsoft.com/keys/microsoft.asc
+    - name: Add VSCode RPM repository
+      ansible.builtin.yum_repository:
+        name: code
+        description: Visual Studio Code
+        baseurl: https://microsoft.com
+        enabled: yes
+        gpgcheck: yes
+        gpgkey: https://packages.microsoft.com/keys/microsoft.asc
+        state: present
     - name: Install native packages
       ansible.builtin.package:
         name: "{{ packages }}"

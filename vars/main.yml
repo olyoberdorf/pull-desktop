@@ -19,3 +19,4 @@ flatpaks:
   - org.localsend.localsend_app
   - md.obsidian.Obsidian
   - org.signal.Signal
+  - org.gnome.World.PikaBackup

@@ -7,6 +7,7 @@ packages:
   - git
   - ansible
   - mariadb-server
+  - gnupg
 
 flatpaks:
   - org.keepassxc.KeePassXC

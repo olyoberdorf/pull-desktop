@@ -11,6 +11,7 @@ packages:
   - gnupg
   - code
   - podman
+  - podman-docker
 
 flatpaks:
   - org.keepassxc.KeePassXC

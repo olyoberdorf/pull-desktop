@@ -19,11 +19,11 @@
         state: present
         flatpakrepo_url: https://dl.flathub.org/repo/flathub.flatpakrepo
         method: user
+      become: false
     - name: Install Flatpak packages
       community.general.flatpak
         name: "{{ flatpaks }}"
         state: present
         method: user
-      become: true
-      become_user: oliver
+      become: false
 

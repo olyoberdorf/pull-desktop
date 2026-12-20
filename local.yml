@@ -39,4 +39,9 @@
         state: present
         method: user
       become: false
+    - name: Enable and start MariaDB
+      ansible.builtin.systemd:
+        name: mariadb
+        enabled: true
+        state: started
 

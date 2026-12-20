@@ -4,4 +4,9 @@ ansible_pull_repo: git@github.com:olyoberdorf/pull-desktop.git
 
 packages:
   - vim
+  - git
+  - ansible-core
+
+flatpaks:
+  - org.keepassxc.KeePassXC
 

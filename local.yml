@@ -9,9 +9,21 @@
     - vars/main.yml
 
   tasks:
-
     - name: Install native packages
       ansible.builtin.package:
         name: "{{ packages }}"
         state: latest
+    - name: Install Flatpak repo
+      community.general.flatpak_remote:
+        name: flathub
+        state: present
+        flatpakrepo_url: https://dl.flathub.org/repo/flathub.flatpakrepo
+        method: user
+    - name: Install Flatpak packages
+      community.general.flatpak
+        name: "{{ flatpaks }}"
+        state: present
+        method: user
+      become: true
+      become_user: oliver
 

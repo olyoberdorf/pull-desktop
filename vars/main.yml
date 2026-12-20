@@ -9,4 +9,4 @@ packages:
 
 flatpaks:
   - org.keepassxc.KeePassXC
-
+  - com.obsproject.Studio

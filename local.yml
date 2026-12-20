@@ -17,7 +17,7 @@
       ansible.builtin.yum_repository:
         name: code
         description: Visual Studio Code
-        baseurl: https://microsoft.com
+        baseurl: https://packages.microsoft.com/yumrepos/vscode
         enabled: yes
         gpgcheck: yes
         gpgkey: https://packages.microsoft.com/keys/microsoft.asc

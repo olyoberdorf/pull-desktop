@@ -1,0 +1,7 @@
+---
+
+ansible_pull_repo: git@github.com:olyoberdorf/pull-desktop.git
+
+packages:
+  - vim
+

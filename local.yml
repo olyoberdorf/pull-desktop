@@ -1,0 +1,17 @@
+---
+
+- name: Linux Desktop setup
+  hosts: localhost
+  connection: local
+  become: true
+
+  vars_file:
+    - vars/main.yml
+
+  tasks:
+
+    - name: Install native packages
+      ansible.builtin.package:
+        name: "{{ packages }}"
+        state: latest
+

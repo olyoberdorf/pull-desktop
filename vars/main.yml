@@ -22,3 +22,4 @@ flatpaks:
   - org.signal.Signal
   - org.gnome.World.PikaBackup
   - org.mozilla.thunderbird
+  - org.adishatz.Screenshot

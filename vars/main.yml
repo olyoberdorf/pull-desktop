@@ -12,6 +12,7 @@ packages:
   - code
   - podman
   - podman-docker
+  - ollama
 
 flatpaks:
   - org.keepassxc.KeePassXC

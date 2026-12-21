@@ -44,4 +44,6 @@
         name: mariadb
         enabled: true
         state: started
+    - name: Ollama
+      ansible.builtin.shell: "curl -fsSL https://ollama.com/install.sh | sh"
 

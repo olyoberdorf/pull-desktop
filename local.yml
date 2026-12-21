@@ -49,4 +49,24 @@
       args:
         creates: /usr/local/bin/ollama
 
+    - name: Allow established connections
+      ansible.builtin.iptables:
+        chain: INPUT
+        ctstate: ESTABLISHED,RELATED
+        jump: ACCEPT
 
+    - name: Allow loopback traffic
+      ansible.builtin.iptables:
+        chain: INPUT
+        in_interface: lo
+        jump: ACCEPT
+
+    - name: Drop other incoming traffic
+      ansible.builtin.iptables:
+        chain: INPUT
+        policy: DROP
+
+    - name: Drop forwarded traffic
+      ansible.builtin.iptables:
+        chain: FORWARD
+        policy: DROP

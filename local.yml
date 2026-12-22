@@ -22,14 +22,19 @@
         gpgcheck: yes
         gpgkey: https://packages.microsoft.com/keys/microsoft.asc
         state: present
-    - name: Install native packages
-      ansible.builtin.package:
-        name: "{{ packages }}"
-        state: latest
+    - name: Avoid pulling Azul repo over http if JDK 21 is already present
+      ansible.builtin.stat:
+        path: /usr/lib/jvm/java-21-zulu-openjdk-ca/bin/java
+      register: jdk_21_installed
     - name : Install Azul JDK Repo
       ansible.builtin.dnf:
         name: https://cdn.azul.com/zulu/bin/zulu-repo-1.0.0-2.noarch.rpm
         state: present
+      when: not jdk_21_installed.stat.exists
+    - name: Install native packages
+      ansible.builtin.package:
+        name: "{{ packages }}"
+        state: latest
     - name: Install Flatpak repo
       community.general.flatpak_remote:
         name: flathub

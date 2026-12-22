@@ -13,6 +13,7 @@ packages:
   - podman
   - podman-docker
   - ollama
+  - zulu21-jdk
 
 flatpaks:
   - org.keepassxc.KeePassXC

@@ -35,6 +35,10 @@
       ansible.builtin.package:
         name: "{{ packages }}"
         state: latest
+    - name: Install veracrypt
+      ansible.builtin.dnf:
+        name: https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.31/veracrypt-1.26.31-Fedora-44-x86_64.rpm
+        state: present
     - name: Install Flatpak repo
       community.general.flatpak_remote:
         name: flathub

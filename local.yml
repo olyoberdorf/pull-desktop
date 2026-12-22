@@ -26,6 +26,10 @@
       ansible.builtin.package:
         name: "{{ packages }}"
         state: latest
+    - name : Install Azul JDK Repo
+      ansible.builtin.dnf:
+        name: https://cdn.azul.com/zulu/bin/zulu-repo-1.0.0-2.noarch.rpm
+        state: present
     - name: Install Flatpak repo
       community.general.flatpak_remote:
         name: flathub

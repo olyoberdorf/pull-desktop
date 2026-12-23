@@ -1,7 +1,4 @@
 - name: Configure iptables default-deny input
-  vars:
-    allowed_tcp_ports: ["22", "53317", "8096"]  # SSH, LocalSend and Jellyfin
-    allowed_udp_ports: ["53317", "7359"]        # LocalSend and Jellyfin
   tasks:
     - name: Allow established connections
       ansible.builtin.iptables:
@@ -21,7 +18,7 @@
         protocol: tcp
         destination_port: "{{ item }}"
         jump: ACCEPT
-      loop: "{{ allowed_tcp_ports }}"
+      loop: ["22", "53317", "8096"]
 
     - name: Allow configured UDP services
       ansible.builtin.iptables:
@@ -29,7 +26,7 @@
         protocol: udp
         destination_port: "{{ item }}"
         jump: ACCEPT
-      loop: "{{ allowed_udp_ports }}"
+      loop: ["53317", "7359"]
 
     - name: Set default-deny input policy
       ansible.builtin.iptables:

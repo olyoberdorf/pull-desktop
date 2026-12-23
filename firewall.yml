@@ -1,6 +1,4 @@
 - name: Configure iptables default-deny input
-  hosts: localhost
-  become: true
   vars:
     allowed_tcp_ports: ["22", "53317", "8096"]  # SSH, LocalSend and Jellyfin
     allowed_udp_ports: ["53317", "7359"]        # LocalSend and Jellyfin

@@ -58,5 +58,4 @@
         enabled: true
         state: started
 
-    - name: Firewall
-      ansible.builtin.import_tasks: firewall.yml
+    - ansible.builtin.import_tasks: firewall.yml

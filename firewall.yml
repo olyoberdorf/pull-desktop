@@ -1,4 +1,4 @@
-- name: Configure iptables default-deny input
+- name: Configure iptables
   tasks:
     - name: Allow established connections
       ansible.builtin.iptables:

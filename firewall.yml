@@ -16,17 +16,15 @@
       ansible.builtin.iptables:
         chain: INPUT
         protocol: tcp
-        destination_port: "{{ item }}"
+        destination_ports: ["22", "53317", "8096"]
         jump: ACCEPT
-      loop: ["22", "53317", "8096"]
 
     - name: Allow configured UDP services
       ansible.builtin.iptables:
         chain: INPUT
         protocol: udp
-        destination_port: "{{ item }}"
+        destination_ports: ["53317", "7359"]
         jump: ACCEPT
-      loop: ["53317", "7359"]
 
     - name: Set default-deny input policy
       ansible.builtin.iptables:

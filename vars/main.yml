@@ -24,3 +24,4 @@ flatpaks:
   - org.gnome.World.PikaBackup
   - org.mozilla.thunderbird
   - org.adishatz.Screenshot
+  - org.cryptomator.Cryptomator

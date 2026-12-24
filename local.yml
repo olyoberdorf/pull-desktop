@@ -31,14 +31,19 @@
         name: https://cdn.azul.com/zulu/bin/zulu-repo-1.0.0-2.noarch.rpm
         state: present
       when: not jdk_21_installed.stat.exists
+    - name: Avoid pulling TastyTrade over http if app is already present
+      ansible.builtin.stat:
+        path: /usr/bin/tastytrade
+      register: tastytrade_installed
+    - name: Install Tasty Desktop
+      ansible.builtin.dnf:
+        name: https://download.tastytrade.com/desktop-2.0/tastytrade-linux-x86_64-latest.rpm
+        state: present
+      when: not tastytrade_installed.stat.exists
     - name: Install native packages
       ansible.builtin.package:
         name: "{{ packages }}"
         state: latest
-#    - name: Install veracrypt
-#      ansible.builtin.dnf:
-#        name: https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.31/veracrypt-1.26.31-Fedora-44-x86_64.rpm
-#        state: present
     - name: Install Flatpak repo
       community.general.flatpak_remote:
         name: flathub

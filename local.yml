@@ -41,7 +41,7 @@
         state: present
       when: not tastytrade_installed.stat.exists
     - name: Install MEGA
-      ansible.build.dnf:
+      ansible.builtin.dnf:
         name: https://mega.nz/linux/repo/Fedora_45/x86_64/megasync-Fedora_45.x86_64.rpm
         state: present
     - name: Install native packages

@@ -40,11 +40,16 @@
         name: https://download.tastytrade.com/desktop-2.0/tastytrade-linux-x86_64-latest.rpm
         state: present
       when: not tastytrade_installed.stat.exists
+    - name: Avoid pulling MEGA over http if app is already present
+      ansible.builtin.stat:
+        path: /usr/bin/megasync
+      register: megasync_installed
     - name: Install MEGA
       ansible.builtin.dnf:
         name: https://mega.nz/linux/repo/Fedora_45/x86_64/megasync-Fedora_45.x86_64.rpm
         state: present
         disable_gpg_check: true
+      when: not megasync_installed.stat.exists
     - name: Install native packages
       ansible.builtin.package:
         name: "{{ packages }}"

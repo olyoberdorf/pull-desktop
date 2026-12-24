@@ -44,6 +44,7 @@
       ansible.builtin.dnf:
         name: https://mega.nz/linux/repo/Fedora_45/x86_64/megasync-Fedora_45.x86_64.rpm
         state: present
+        disable_gpg_check: true
     - name: Install native packages
       ansible.builtin.package:
         name: "{{ packages }}"

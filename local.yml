@@ -40,6 +40,10 @@
         name: https://download.tastytrade.com/desktop-2.0/tastytrade-linux-x86_64-latest.rpm
         state: present
       when: not tastytrade_installed.stat.exists
+    - name: Install MEGA
+      ansible.build.dnf:
+        name: https://mega.nz/linux/repo/Fedora_45/x86_64/megasync-Fedora_45.x86_64.rpm
+        state: present
     - name: Install native packages
       ansible.builtin.package:
         name: "{{ packages }}"

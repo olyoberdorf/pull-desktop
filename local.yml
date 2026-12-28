@@ -33,7 +33,7 @@
       when: not jdk_21_installed.stat.exists
     - name: Avoid pulling TastyTrade over http if app is already present
       ansible.builtin.stat:
-        path: /usr/bin/tastytrade
+        path: /usr/share/applications/tastytrade.desktop
       register: tastytrade_installed
     - name: Install Tasty Desktop
       ansible.builtin.dnf:

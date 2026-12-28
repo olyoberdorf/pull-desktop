@@ -22,6 +22,7 @@ flatpaks:
   - md.obsidian.Obsidian
   - org.signal.Signal
   - org.gnome.World.PikaBackup
+  - org.gnome.World.PikaTorrent
   - org.mozilla.thunderbird
   - org.adishatz.Screenshot
   - org.cryptomator.Cryptomator

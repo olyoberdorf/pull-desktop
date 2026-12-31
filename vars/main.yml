@@ -27,3 +27,4 @@ flatpaks:
   - org.mozilla.thunderbird
   - org.adishatz.Screenshot
   - org.cryptomator.Cryptomator
+  - com.calibre_ebook.calibre

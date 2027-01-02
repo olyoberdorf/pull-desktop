@@ -50,6 +50,11 @@
         state: present
         disable_gpg_check: true
       when: not megasync_installed.stat.exists
+    - name: Install Hermes
+      ansible.builtin.get_url:
+        url: https://hermes-assets.nousresearch.com/releases/tag/rc.1-v1.1.3/HermesBundled-1.1.3-linux-x86_64.AppImage
+        dest: {{ ansible_env.home }}/bin/foo.conf
+        mode: '0550'
     - name: Install native packages
       ansible.builtin.package:
         name: "{{ packages }}"

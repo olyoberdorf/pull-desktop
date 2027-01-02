@@ -50,6 +50,11 @@
         state: present
         disable_gpg_check: true
       when: not megasync_installed.stat.exists
+      - name: Create a folder
+    - name: Ensure the bin folder exists
+      ansible.builtin.file:
+        path: "{{ ansible_env.HOME }}/bin"
+        state: directory
     - name: Install Hermes
       ansible.builtin.get_url:
         url: https://hermes-assets.nousresearch.com/releases/tag/rc.1-v1.1.3/HermesBundled-1.1.3-linux-x86_64.AppImage
